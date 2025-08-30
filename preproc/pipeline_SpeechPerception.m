@@ -1,7 +1,7 @@
 %% Prepare
-data_root = 'C:\Users\serda\Desktop\PROJECT MANAGEMENT\PhD\Electrical_Stimulation\DATA_ROOT';
+data_root = 'H:\BACKUP-HBML-2025.6.8\HBML';
 project_name = 'Speech_Perception';
-sbj_ID = 'NS193';
+sbj_ID = 'NS165';
 Sbj_Metadata = makeSbj_Metadata(data_root, project_name, sbj_ID); % 'SAkkol_Stanford'
 
 % Get params directly from BlockList excel sheet
