@@ -1,8 +1,10 @@
-function SP_noiseInvariance(sbj_block,elecsOI)
+function SP_noiseInvariance(sbj_block,elecsOI,data_root)
 % Idea: looking at the electrodes that respond solely to speech vs sounds
 
 %% some pre-adjustments
-data_root = '/media/sakkol/HDD1/HBML/';
+if ~exist('data_root','var') || isempty(data_root)
+    data_root = '/media/sakkol/HDD1/HBML/';
+end
 project_name = 'Speech_Perception';
 if ~exist('elecsOI','var') || isempty(elecsOI)
     elecsOI = 'allElecs';
@@ -11,7 +13,7 @@ end
 max_delay = 40; % x10ms = 400ms
 
 % get the speech envelope of the attention sentence
-[y,Fs] = audioread('Pre-stim-Attention-comma-M.wav');
+[y,Fs] = audioread('Pre-stim-Attention-comma-M.wav'); % this file is already in the repository
 [amp_env,~,~,~] = get_speech_2features(y,Fs,[]);
 % resample that to 100 Hz
 amp_env = resample(amp_env,100,Fs);

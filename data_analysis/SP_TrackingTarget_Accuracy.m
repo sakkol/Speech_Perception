@@ -1,9 +1,14 @@
-function SP_TrackingTarget_Accuracy(sbj_block,elecsOI)
+function SP_TrackingTarget_Accuracy(sbj_block,elecsOI,data_root,audio_main_dir)
 % Idea: if neural tracking is higher during the attention sentence,
 % accuracy of the target word detection would be higher.
 
 %% some pre-adjustments
-data_root = '/media/sakkol/HDD1/HBML/';
+if ~exist('data_root','var') || isempty(data_root)
+    data_root = '/media/sakkol/HDD1/HBML/';
+end
+if ~exist('audio_main_dir','var') || isempty(audio_main_dir)
+    audio_main_dir = '/home/sakkol/Documents/TASKS/Matrix_Speech_Task/';
+end
 project_name = 'Speech_Perception';
 if ~exist('elecsOI','var') || isempty(elecsOI)
     elecsOI = 'allElecs';
@@ -37,9 +42,9 @@ for s = 1:size(sbj_block,1)
     corr_res = zeros(size(tmp.all_collapsed_comb,1),size(epoched_hfa.powspctrm,1),max_delay); % elec x trial x delay
     pval = zeros(size(tmp.all_collapsed_comb,1),size(epoched_hfa.powspctrm,1),max_delay); % elec x trial x delay
     if strcmp(events_sel.lang{1},'Spanish')
-        audio_dir = '/home/sakkol/Documents/TASKS/Matrix_Speech_Task/Spanish_main_stim_loc';
+        audio_dir = fullfile(audio_main_dir,'Spanish_main_stim_loc');
     else
-        audio_dir = '/home/sakkol/Documents/TASKS/Matrix_Speech_Task/English_main_stim_loc';
+        audio_dir = fullfile(audio_main_dir,'English_main_stim_loc');
     end
     
     sbjs_elecs{s,1} = Sbj_Metadata.fsname;
